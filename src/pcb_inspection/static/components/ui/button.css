@@ -1,0 +1,58 @@
+.ui-button {
+  --button-bg: transparent;
+  --button-ink: var(--color-ink);
+  --button-border: transparent;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem;
+  min-height: var(--control-md); padding: 0 var(--space-4);
+  border: 1px solid var(--button-border); border-radius: var(--radius-md);
+  background: var(--button-bg); color: var(--button-ink);
+  font: inherit; font-size: var(--text-md); font-weight: 700; line-height: 1; white-space: nowrap;
+  text-decoration: none; cursor: pointer; user-select: none;
+}
+.ui-button--sm { min-height: var(--control-sm); padding: 0 var(--space-3); font-size: var(--text-sm); border-radius: var(--radius-sm); gap: 0.3125rem; }
+.ui-button--block { display: flex; width: 100%; }
+.ui-button--icon { padding: 0; width: var(--control-md); }
+.ui-button--icon.ui-button--sm { width: var(--control-sm); }
+
+/* primary — the one main action per area */
+.ui-button--primary { --button-bg: var(--color-primary); --button-ink: var(--color-ink-inverse); box-shadow: 0 1px 2px rgba(20, 63, 151, .22); }
+.ui-button--primary:hover { --button-bg: var(--color-primary-hover); }
+.ui-button--primary:active { --button-bg: var(--color-primary-active); }
+
+/* secondary — outlined, default */
+.ui-button--secondary { --button-bg: var(--color-surface); --button-border: var(--color-border-strong); }
+.ui-button--secondary:hover { --button-bg: var(--color-primary-soft); --button-border: var(--color-primary-soft-border); }
+.ui-button--secondary:active { --button-bg: #dfe9ff; }
+
+/* ghost — quiet toolbar action; supports aria-pressed */
+.ui-button--ghost { --button-ink: var(--color-ink-secondary); }
+.ui-button--ghost:hover { --button-bg: var(--color-surface-sunken); --button-ink: var(--color-ink); }
+.ui-button--ghost[aria-pressed='true'] { --button-bg: var(--color-primary-soft); --button-ink: var(--color-primary-active); --button-border: var(--color-primary-soft-border); }
+
+/* danger — destructive confirm (삭제) */
+.ui-button--danger { --button-bg: var(--color-ng); --button-ink: var(--color-ink-inverse); }
+.ui-button--danger:hover { --button-bg: #a82828; }
+.ui-button--danger:active { --button-bg: #8f2121; }
+
+/* link — inline text action (더보기 등) */
+.ui-button--link { --button-ink: var(--color-ink-muted); min-height: 0; padding: 2px 0; font-weight: 600; gap: 2px; }
+.ui-button--link:hover { --button-ink: var(--color-primary); }
+
+.ui-button:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.ui-button:disabled, .ui-button[aria-disabled='true'] { opacity: .45; cursor: not-allowed; pointer-events: none; box-shadow: none; }
+.ui-button[aria-busy='true'] { cursor: progress; opacity: .8; }
+.ui-button .ui-icon[hidden] { display: none; }
+
+.ui-button__spinner {
+  width: 0.875rem; height: 0.875rem; flex: none; border-radius: 50%;
+  border: 2px solid currentColor; border-right-color: transparent;
+  animation: ui-spin .7s linear infinite;
+}
+@keyframes ui-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ui-button { transition: background-color var(--transition), border-color var(--transition), color var(--transition); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-button__spinner { animation-duration: 2s; }
+}

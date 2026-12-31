@@ -1,0 +1,25 @@
+.ui-dropzone {
+  position: relative; display: flex; align-items: center; gap: var(--space-3); min-height: 5rem; padding: var(--space-4);
+  border: 1.5px dashed var(--color-border-strong); border-radius: var(--radius-lg); background: var(--color-surface-muted); color: var(--color-ink-secondary);
+}
+.ui-dropzone--lg { flex-direction: column; justify-content: center; text-align: center; min-height: 13rem; padding: var(--space-6); }
+.ui-dropzone input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.ui-dropzone__icon { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; border-radius: var(--radius-md); background: var(--color-primary-soft); color: var(--color-primary); }
+.ui-dropzone--lg .ui-dropzone__icon { width: 3.5rem; height: 3.5rem; border-radius: var(--radius-lg); }
+.ui-dropzone__text { display: grid; gap: 3px; min-width: 0; }
+.ui-dropzone__text b { color: var(--color-ink); font-size: var(--text-md); }
+.ui-dropzone--lg .ui-dropzone__text b { font-size: var(--text-base); }
+.ui-dropzone__text small { color: var(--color-ink-muted); font-size: var(--text-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.ui-dropzone:hover { border-color: var(--color-primary-soft-border); background: #f1f5fd; }
+.ui-dropzone:focus-within { border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(91, 141, 239, .28); }
+.ui-dropzone.is-dragging { border-color: var(--color-primary); border-style: solid; background: var(--color-primary-soft); }
+.ui-dropzone.is-filled { border-style: solid; border-color: var(--color-ok); background: var(--color-ok-soft); }
+.ui-dropzone.is-filled .ui-dropzone__icon { background: var(--color-surface); color: var(--color-ok); }
+.ui-dropzone.is-filled .ui-dropzone__text small { color: var(--color-ok); font-weight: 600; }
+.ui-dropzone.is-disabled { opacity: .5; }
+.ui-dropzone.is-disabled input { cursor: not-allowed; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ui-dropzone { transition: border-color var(--transition), background-color var(--transition); }
+}

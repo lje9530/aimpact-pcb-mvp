@@ -5,12 +5,12 @@
     "product": "PCB-12100",
     "batch": "DEMO-01",
     "inspected_at": "2026-11-20T09:00:00",
-    "process": "AOI 최종 검사",
+    "process": "최종 외관 검사",
     "image_file": "12100000_temp.jpg",
     "reference_file": "12100000_temp.jpg",
     "reported_result": "OK",
     "reported_type": "",
-    "data_source": "DeepPCB 기준 영상 대조군",
+    "data_source": "DeepPCB 기준 이미지 대조군",
     "ground_truth": []
   },
   {
@@ -19,12 +19,12 @@
     "product": "PCB-12100",
     "batch": "DEMO-01",
     "inspected_at": "2026-11-20T09:12:00",
-    "process": "AOI 최종 검사",
+    "process": "최종 외관 검사",
     "image_file": "12100001_test.jpg",
     "reference_file": "12100001_temp.jpg",
     "reported_result": "NG",
     "reported_type": "",
-    "data_source": "DeepPCB 검사 영상",
+    "data_source": "DeepPCB 검사 이미지",
     "ground_truth": [
       [
         483,
@@ -83,12 +83,12 @@
     "product": "PCB-12100",
     "batch": "DEMO-01",
     "inspected_at": "2026-11-20T09:24:00",
-    "process": "AOI 최종 검사",
+    "process": "최종 외관 검사",
     "image_file": "12100002_test.jpg",
     "reference_file": "12100002_temp.jpg",
     "reported_result": "NG",
     "reported_type": "",
-    "data_source": "DeepPCB 검사 영상",
+    "data_source": "DeepPCB 검사 이미지",
     "ground_truth": [
       [
         293,
@@ -154,12 +154,12 @@
     "product": "PCB-12100",
     "batch": "DEMO-02",
     "inspected_at": "2026-11-20T09:36:00",
-    "process": "AOI 최종 검사",
+    "process": "최종 외관 검사",
     "image_file": "12100003_test.jpg",
     "reference_file": "12100003_temp.jpg",
     "reported_result": "NG",
     "reported_type": "",
-    "data_source": "DeepPCB 검사 영상",
+    "data_source": "DeepPCB 검사 이미지",
     "ground_truth": [
       [
         92,
@@ -218,12 +218,12 @@
     "product": "PCB-12100",
     "batch": "DEMO-02",
     "inspected_at": "2026-11-21T09:00:00",
-    "process": "AOI 최종 검사",
+    "process": "최종 외관 검사",
     "image_file": "12100004_temp.jpg",
     "reference_file": "12100004_temp.jpg",
     "reported_result": "OK",
     "reported_type": "",
-    "data_source": "DeepPCB 기준 영상 대조군",
+    "data_source": "DeepPCB 기준 이미지 대조군",
     "ground_truth": []
   },
   {
@@ -232,12 +232,12 @@
     "product": "PCB-12100",
     "batch": "DEMO-02",
     "inspected_at": "2026-11-21T09:12:00",
-    "process": "AOI 최종 검사",
+    "process": "최종 외관 검사",
     "image_file": "12100005_test.jpg",
     "reference_file": "12100005_temp.jpg",
     "reported_result": "NG",
     "reported_type": "",
-    "data_source": "DeepPCB 검사 영상",
+    "data_source": "DeepPCB 검사 이미지",
     "ground_truth": [
       [
         186,
@@ -303,12 +303,12 @@
     "product": "PCB-90100",
     "batch": "DEMO-03",
     "inspected_at": "2026-11-21T09:24:00",
-    "process": "AOI 최종 검사",
+    "process": "최종 외관 검사",
     "image_file": "90100000_test.jpg",
     "reference_file": "90100000_temp.jpg",
     "reported_result": "NG",
     "reported_type": "",
-    "data_source": "DeepPCB 검사 영상",
+    "data_source": "DeepPCB 검사 이미지",
     "ground_truth": [
       [
         472,
@@ -360,12 +360,12 @@
     "product": "PCB-90100",
     "batch": "DEMO-03",
     "inspected_at": "2026-11-21T09:36:00",
-    "process": "AOI 최종 검사",
+    "process": "최종 외관 검사",
     "image_file": "90100001_test.jpg",
     "reference_file": "90100001_temp.jpg",
     "reported_result": "NG",
     "reported_type": "",
-    "data_source": "DeepPCB 검사 영상",
+    "data_source": "DeepPCB 검사 이미지",
     "ground_truth": [
       [
         480,
@@ -424,12 +424,12 @@
     "product": "PCB-90100",
     "batch": "DEMO-03",
     "inspected_at": "2026-11-22T09:00:00",
-    "process": "AOI 최종 검사",
+    "process": "최종 외관 검사",
     "image_file": "90100002_temp.jpg",
     "reference_file": "90100002_temp.jpg",
     "reported_result": "OK",
     "reported_type": "",
-    "data_source": "DeepPCB 기준 영상 대조군",
+    "data_source": "DeepPCB 기준 이미지 대조군",
     "ground_truth": []
   },
   {
@@ -438,12 +438,12 @@
     "product": "PCB-90100",
     "batch": "DEMO-04",
     "inspected_at": "2026-11-22T09:12:00",
-    "process": "AOI 최종 검사",
+    "process": "최종 외관 검사",
     "image_file": "90100003_test.jpg",
     "reference_file": "90100003_temp.jpg",
     "reported_result": "NG",
     "reported_type": "",
-    "data_source": "DeepPCB 검사 영상",
+    "data_source": "DeepPCB 검사 이미지",
     "ground_truth": [
       [
         424,
@@ -502,12 +502,12 @@
     "product": "PCB-90100",
     "batch": "DEMO-04",
     "inspected_at": "2026-11-22T09:24:00",
-    "process": "AOI 최종 검사",
+    "process": "최종 외관 검사",
     "image_file": "90100004_test.jpg",
     "reference_file": "90100004_temp.jpg",
     "reported_result": "NG",
     "reported_type": "",
-    "data_source": "DeepPCB 검사 영상",
+    "data_source": "DeepPCB 검사 이미지",
     "ground_truth": [
       [
         219,
@@ -573,12 +573,12 @@
     "product": "PCB-90100",
     "batch": "DEMO-04",
     "inspected_at": "2026-11-22T09:36:00",
-    "process": "AOI 최종 검사",
+    "process": "최종 외관 검사",
     "image_file": "90100005_test.jpg",
     "reference_file": "90100005_temp.jpg",
     "reported_result": "NG",
     "reported_type": "",
-    "data_source": "DeepPCB 검사 영상",
+    "data_source": "DeepPCB 검사 이미지",
     "ground_truth": [
       [
         530,

@@ -25,4 +25,4 @@ detector = ["ultralytics==8.4.158"]
 where = ["src"]
 
 [tool.setuptools.package-data]
-pcb_inspection = ["static/*.css", "static/*.js", "templates/*.html"]
+pcb_inspection = ["static/*.css", "static/*.js", "static/views/*.js", "static/components/*/*.css", "static/components/*/*.js", "templates/*.html"]

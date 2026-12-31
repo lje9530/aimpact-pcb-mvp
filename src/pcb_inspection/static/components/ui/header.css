@@ -1,0 +1,14 @@
+.ui-header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4) var(--space-6); flex-wrap: wrap; }
+.ui-header__text { min-width: 0; }
+.ui-header h1 { margin: 0; font-size: var(--text-3xl); font-weight: 850; letter-spacing: -.035em; line-height: 1.2; color: var(--color-ink); }
+.ui-header p { margin: 0.375rem 0 0; color: var(--color-ink-secondary); font-size: var(--text-base); line-height: 1.5; }
+.ui-header--compact h1 { font-size: var(--text-2xl); }
+.ui-header__tools { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+.ui-header__filters, .ui-header__actions { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+.ui-header__filters .ui-select { min-width: 8.75rem; }
+
+@media (max-width: 700px) {
+  .ui-header h1 { font-size: var(--text-xl); }
+  .ui-header__tools, .ui-header__filters { width: 100%; }
+  .ui-header__filters > * { flex: 1 1 auto; }
+}

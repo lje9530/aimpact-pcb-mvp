@@ -1,0 +1,17 @@
+.ui-switch { position: relative; display: inline-flex; align-items: center; gap: var(--space-2); cursor: pointer; }
+.ui-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.ui-switch__track { position: relative; width: 2.75rem; height: 1.5rem; border-radius: var(--radius-pill); background: var(--color-border-strong); flex: none; }
+.ui-switch__thumb { position: absolute; top: 3px; left: 3px; width: calc(1.5rem - 6px); height: calc(1.5rem - 6px); border-radius: 50%; background: var(--color-surface); box-shadow: var(--shadow-sm); }
+.ui-switch--sm .ui-switch__track { width: 2.25rem; height: 1.25rem; }
+.ui-switch--sm .ui-switch__thumb { width: calc(1.25rem - 6px); height: calc(1.25rem - 6px); }
+.ui-switch:hover .ui-switch__track { background: #b3c0d0; }
+.ui-switch input:checked + .ui-switch__track { background: var(--color-primary); }
+.ui-switch:hover input:checked + .ui-switch__track { background: var(--color-primary-hover); }
+.ui-switch input:checked + .ui-switch__track .ui-switch__thumb { transform: translateX(1.25rem); }
+.ui-switch--sm input:checked + .ui-switch__track .ui-switch__thumb { transform: translateX(1rem); }
+.ui-switch input:focus-visible + .ui-switch__track { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.ui-switch input:disabled + .ui-switch__track { opacity: .45; }
+.ui-switch:has(input:disabled) { cursor: not-allowed; }
+@media (prefers-reduced-motion: no-preference) {
+  .ui-switch__track, .ui-switch__thumb { transition: background-color var(--transition), transform var(--transition); }
+}

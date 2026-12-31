@@ -16,7 +16,7 @@ from prepare_pcb_demo import iou_matrix
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from pcb_inspection.detector import IMAGE_SIZE, MODEL_VERSION, YoloDetector
+from pcb_inspection.detector import YoloDetector
 from pcb_inspection.vision import CLASSES, read_image
 
 
@@ -80,7 +80,7 @@ def compute(records, confidence):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset", type=Path, default=ROOT / "outputs" / "yolo_dataset")
-    parser.add_argument("--run", type=Path, default=ROOT / "outputs" / "detector" / "pcb_yolo26n")
+    parser.add_argument("--run", type=Path, default=ROOT / "outputs" / "detector" / "pcb_yolo11n")
     parser.add_argument("--device", default="0")
     args = parser.parse_args()
     os.environ.setdefault("YOLO_CONFIG_DIR", str(ROOT / "outputs" / "ultralytics"))
@@ -91,12 +91,12 @@ def main():
     grid = [compute(validation, confidence) for confidence in CONFIDENCES]
     selected = max(grid, key=lambda row: row["type_location_f1"])
     holdout = compute(collect(detector, args.dataset, "test"), selected["confidence"])
-    ap = detector.model.val(data=str((args.dataset / "data.yaml").resolve()), split="test", imgsz=IMAGE_SIZE,
+    ap = detector.model.val(data=str((args.dataset / "data.yaml").resolve()), split="test", imgsz=detector.image_size,
                             batch=12, device=args.device, workers=0, plots=False,
                             project=str(args.run.resolve()), name="test_ap", exist_ok=True)
     with weights.open("rb") as stream:
         weights_sha256 = hashlib.file_digest(stream, "sha256").hexdigest()
-    report = {"model": MODEL_VERSION, "weights_sha256": weights_sha256, "threshold": selected["confidence"],
+    report = {"model": detector.version, "image_size": detector.image_size, "weights_sha256": weights_sha256, "threshold": selected["confidence"],
               "dataset": json.loads((args.dataset / "dataset.json").read_text(encoding="utf-8")),
               "validation_grid": grid, "validation": selected, "test": holdout,
               "standard_detection": {"map50": float(ap.box.map50), "map50_95": float(ap.box.map)}}

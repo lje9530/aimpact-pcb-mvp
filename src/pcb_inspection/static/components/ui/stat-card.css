@@ -1,0 +1,30 @@
+.ui-stat { container-type: inline-size; }
+.ui-stat__inner { display: flex; gap: var(--space-4); align-items: flex-start; }
+.ui-stat__icon {
+  --tile-bg: var(--color-surface-sunken); --tile-ink: var(--color-ink-secondary);
+  display: grid; place-items: center; flex: none; width: 3.25rem; height: 3.25rem; border-radius: var(--radius-lg);
+  background: var(--tile-bg); color: var(--tile-ink);
+}
+.ui-stat__icon--blue { --tile-bg: var(--color-primary-soft); --tile-ink: var(--color-primary); }
+.ui-stat__icon--green { --tile-bg: var(--color-ok-soft); --tile-ink: var(--color-ok); }
+.ui-stat__icon--red { --tile-bg: var(--color-ng-soft); --tile-ink: var(--color-ng); }
+.ui-stat__icon--amber { --tile-bg: var(--color-wait-soft); --tile-ink: var(--color-wait); }
+.ui-stat__icon--violet { --tile-bg: var(--color-violet-soft); --tile-ink: var(--color-violet); }
+.ui-stat__content { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.ui-stat__label { color: var(--color-ink-secondary); font-size: var(--text-md); font-weight: 700; }
+.ui-stat__value { margin-top: 2px; font-size: var(--text-3xl); font-weight: 800; line-height: 1.15; letter-spacing: -.03em; color: var(--color-ink); }
+.ui-stat__value small { margin-left: 0.3125rem; font-size: var(--text-md); font-weight: 650; color: var(--color-ink-secondary); letter-spacing: 0; }
+.ui-stat__value--loading { display: block; width: 60%; height: 2.125rem; border-radius: var(--radius-sm); background: var(--color-surface-sunken); }
+.ui-stat__sub { color: var(--color-ink-muted); font-size: var(--text-sm); }
+.ui-stat__delta { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-2); font-size: var(--text-sm); color: var(--color-ink-muted); }
+.ui-stat__change { font-weight: 700; color: var(--color-ink-secondary); }
+.ui-stat__change span { font-size: .7em; }
+.ui-stat__change--good { color: var(--delta-good); }
+.ui-stat__change--bad { color: var(--delta-bad); }
+
+@container (max-width: 14.375rem) {
+  .ui-stat__inner { flex-direction: column; gap: var(--space-3); }
+  .ui-stat__icon { width: 2.5rem; height: 2.5rem; border-radius: var(--radius-md); }
+  .ui-stat__icon .ui-icon { width: 1.25rem; height: 1.25rem; }
+  .ui-stat__value { font-size: var(--text-2xl); }
+}

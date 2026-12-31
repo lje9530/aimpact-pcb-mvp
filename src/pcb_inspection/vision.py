@@ -45,7 +45,7 @@ def roi_bounds(roi, width, height):
 def candidates(test: np.ndarray, reference: np.ndarray, roi=None):
     """Extract paired difference regions and compact shape/context features."""
     if test.shape != reference.shape:
-        raise ValueError("검사 영상과 정렬된 기준 영상의 해상도가 같아야 합니다.")
+        raise ValueError("검사 이미지와 정렬된 기준 이미지의 해상도가 같아야 합니다.")
     height, width = test.shape
     x0, y0, x1, y1 = roi_bounds(roi, width, height)
     rw, rh = x1-x0, y1-y0

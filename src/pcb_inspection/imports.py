@@ -19,8 +19,8 @@ FIELDS = {
     "batch": ("로트", "batch", "batch_id", "lot_no"),
     "reported_result": ("협력사 판정", "result", "판정", "판정결과", "judgement"),
     "reported_type": ("협력사 불량유형", "defect_type", "불량유형", "defect"),
-    "image_file": ("검사 영상 파일명", "image_file", "image", "검사이미지", "aoi_file"),
-    "reference_file": ("기준 영상 파일명", "reference_file", "reference", "기준이미지", "golden_file"),
+    "image_file": ("검사 이미지 파일명", "검사 영상 파일명", "image_file", "image", "검사이미지", "aoi_file"),
+    "reference_file": ("기준 이미지 파일명", "기준 영상 파일명", "reference_file", "reference", "기준이미지", "golden_file"),
 }
 REQUIRED = ("product", "inspected_at", "image_file")
 
@@ -90,5 +90,5 @@ def normalized(row, mapping):
         record["inspected_at"] = datetime.fromisoformat(value).isoformat(timespec="seconds")
     except ValueError as exc:
         raise ValueError("검사일시는 YYYY-MM-DD 또는 YYYY-MM-DD HH:MM:SS 형식으로 입력하세요.") from exc
-    record["process"] = record["process"] or "AOI 최종 검사"
+    record["process"] = record["process"] or "최종 외관 검사"
     return record

@@ -1,0 +1,9 @@
+# Render Blueprint: free web service built from the Dockerfile (demo data reseeds on every restart).
+services:
+  - type: web
+    name: aimpact-pcb
+    runtime: docker
+    plan: free
+    branch: redesign
+    healthCheckPath: /
+    autoDeploy: true

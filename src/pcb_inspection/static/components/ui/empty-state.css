@@ -1,0 +1,6 @@
+.ui-empty { color: var(--color-ink-muted); font-size: var(--text-md); margin: 0; }
+.ui-empty--block { display: grid; justify-items: center; gap: var(--space-2); padding: var(--space-8) var(--space-4); text-align: center; }
+.ui-empty--block .ui-icon { color: var(--color-border-strong); }
+.ui-empty--block p { margin: 0; }
+.ui-empty--inline { padding: var(--space-2) 0; }
+.ui-empty-row td { color: var(--color-ink-muted); text-align: center; padding: var(--space-6) var(--space-4); }

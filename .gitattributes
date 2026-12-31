@@ -2,3 +2,4 @@
 *.jpg binary
 *.png binary
 *.joblib binary
+*.pt binary

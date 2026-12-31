@@ -1,0 +1,19 @@
+.ui-stepper { display: flex; gap: var(--space-2); margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.ui-stepper__step { display: flex; align-items: center; gap: var(--space-3); flex: 1; min-width: 0; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--color-surface-muted); color: var(--color-ink-muted); }
+.ui-stepper__marker {
+  display: grid; place-items: center; flex: none; width: 1.75rem; height: 1.75rem; border-radius: 50%;
+  border: 1px solid var(--color-border-strong); background: var(--color-surface); font-size: var(--text-sm); font-weight: 750;
+}
+.ui-stepper__text { display: grid; min-width: 0; }
+.ui-stepper__text b { font-size: var(--text-md); color: inherit; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ui-stepper__text small { font-size: var(--text-xs); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.ui-stepper__step.is-current { background: var(--color-primary-soft); color: var(--color-primary-active); }
+.ui-stepper__step.is-current .ui-stepper__marker { border-color: var(--color-primary); background: var(--color-primary); color: var(--color-ink-inverse); }
+.ui-stepper__step.is-complete { color: var(--color-ink-secondary); }
+.ui-stepper__step.is-complete .ui-stepper__marker { border-color: var(--color-ok); background: var(--color-ok-soft); color: var(--color-ok); }
+
+@media (max-width: 700px) {
+  .ui-stepper__text small { display: none; }
+  .ui-stepper__step { padding: var(--space-2); gap: var(--space-2); }
+}

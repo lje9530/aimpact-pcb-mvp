@@ -1,0 +1,29 @@
+.ui-chip {
+  --chip-bg: var(--color-surface); --chip-ink: var(--color-ink-secondary); --chip-border: var(--color-border-strong);
+  --chip-bg-active: var(--color-primary-soft); --chip-border-active: var(--color-primary);
+  display: inline-flex; align-items: center; gap: 0.375rem; min-height: 2rem; padding: 0 0.625rem;
+  border: 1px solid var(--chip-border); border-radius: var(--radius-md); background: var(--chip-bg); color: var(--chip-ink);
+  font: inherit; font-size: var(--text-sm); cursor: pointer;
+}
+.ui-chip b { font-weight: 700; }
+.ui-chip span { font-variant-numeric: tabular-nums; }
+.ui-chip--detect { --chip-bg: var(--color-detect-soft); --chip-ink: var(--color-detect-ink); --chip-border: var(--color-detect-border); --chip-bg-active: var(--color-detect-soft-active); --chip-border-active: var(--color-detect); }
+.ui-chip:hover, .ui-chip[aria-pressed='true'] { background: var(--chip-bg-active); border-color: var(--chip-border-active); }
+.ui-chip:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.ui-chip:disabled { opacity: .45; cursor: not-allowed; }
+
+.ui-choice { position: relative; display: block; }
+.ui-choice input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.ui-choice span {
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  border: 1px solid var(--color-border-strong); border-radius: var(--radius-md); background: var(--color-surface);
+  color: var(--color-ink-secondary); font-size: var(--text-md); font-weight: 600;
+}
+.ui-choice--tile span { min-height: 2.625rem; }
+.ui-choice--chip span { min-height: 1.875rem; padding: 0 0.625rem; font-size: var(--text-sm); border-radius: var(--radius-sm); }
+.ui-choice span:hover { border-color: var(--color-primary-soft-border); background: var(--color-surface-muted); }
+.ui-choice input:checked + span { background: var(--color-primary-soft); color: var(--color-primary-active); border-color: var(--color-primary); font-weight: 750; }
+.ui-choice--ok input:checked + span { background: var(--color-ok-soft); color: var(--color-ok); border-color: var(--color-ok); }
+.ui-choice--ng input:checked + span { background: var(--color-ng-soft); color: var(--color-ng); border-color: var(--color-ng); }
+.ui-choice input:focus-visible + span { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.ui-choice input:disabled + span { opacity: .45; cursor: not-allowed; }

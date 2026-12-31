@@ -1,0 +1,6 @@
+.ui-toast {
+  position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 20; max-width: min(26.25rem, calc(100% - 3rem));
+  padding: 0.8125rem 1.0625rem; border-radius: var(--radius-md); background: var(--color-toast); color: var(--color-ink-inverse);
+  font-size: var(--text-md); box-shadow: var(--shadow-md);
+}
+.ui-toast--danger { background: var(--color-toast-danger); }

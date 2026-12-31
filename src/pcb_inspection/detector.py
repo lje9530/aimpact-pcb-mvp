@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 from threading import Lock
 from time import perf_counter
 
@@ -10,9 +11,8 @@ import cv2
 from .vision import roi_bounds
 
 
-MODEL_VERSION = "pcb-yolo26n-v1"
 YOLO_NAMES = ("open", "short", "mousebite", "spur", "spurious_copper", "pin_hole")
-IMAGE_SIZE = 640
+IMAGE_SIZE = 640  # used when the checkpoint does not record its training size
 
 
 class YoloDetector:
@@ -24,6 +24,13 @@ class YoloDetector:
         self.model = YOLO(str(weights), task="detect")
         if tuple(self.model.names.values()) != YOLO_NAMES:
             raise ValueError("A PCB-trained detector with the six DeepPCB class names is required.")
+        # Name and input size come from the checkpoint itself (e.g. yolo11n.yaml trained at 512 px),
+        # so the app always labels and runs the weights it actually loaded.
+        checkpoint = getattr(self.model, "ckpt", None) or {}
+        stem = Path(str(self.model.model.yaml.get("yaml_file", "yolo"))).stem
+        self.architecture = "YOLO" + stem[4:] if stem.lower().startswith("yolo") else stem
+        self.version = f"pcb-{stem.lower()}-v1"
+        self.image_size = int(checkpoint.get("train_args", {}).get("imgsz") or IMAGE_SIZE)
         self.confidence = confidence
         self.device = device
         self.lock = Lock()
@@ -34,7 +41,7 @@ class YoloDetector:
         image = cv2.cvtColor(test[y1:y2, x1:x2], cv2.COLOR_GRAY2BGR)
         with self.lock:
             start = perf_counter()
-            detected = self.model.predict(image, imgsz=IMAGE_SIZE, conf=self.confidence,
+            detected = self.model.predict(image, imgsz=self.image_size, conf=self.confidence,
                                           device=self.device, verbose=False, max_det=100)[0].boxes
             boxes = detected.xyxy.cpu().tolist()
             scores = detected.conf.cpu().tolist()

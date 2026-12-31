@@ -1,0 +1,2 @@
+/* Icon size comes from --icon-size (set per call); component CSS may override width/height directly. */
+.ui-icon { width: var(--icon-size, 1.25rem); height: var(--icon-size, 1.25rem); flex: none; }

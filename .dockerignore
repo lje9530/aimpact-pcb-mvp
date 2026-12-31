@@ -1,0 +1,11 @@
+.git
+.venv
+outputs
+data/raw
+data/splits
+docs
+design
+scripts
+**/__pycache__
+**/*.egg-info
+*.sqlite3*
